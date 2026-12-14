@@ -49,6 +49,12 @@ class Apartment(BaseModel):
         """Load apartments from a JSON file and return a dictionary of Apartment instances.
         :param file_path: Path to a JSON file with an object keyed by apartment key.
         :raises AssertionError: If the top-level JSON value is not an object.
+
+        Example:
+        ----
+            >>> apartments = Apartment.from_json_file("data/apartments.json")
+            >>> apartments["apart-polanka"].name
+            'Polanka'
         """
         data = None
         with open(file_path, "r", encoding="utf-8") as file:
@@ -75,6 +81,12 @@ class Tenant(BaseModel):
         """Load tenants from a JSON file and return a dictionary of Tenant instances.
         :param file_path: Path to a JSON file with an object keyed by tenant key.
         :raises AssertionError: If the top-level JSON value is not an object.
+
+        Example:
+        ----
+            >>> tenants = Tenant.from_json_file("data/tenants.json")
+            >>> tenants["tenant-1"].name
+            'Jan Nowak'
         """
         data = None
         with open(file_path, "r", encoding="utf-8") as file:
@@ -96,6 +108,12 @@ class TenantBlacklistEntry(BaseModel):
         """Load tenant blacklist entries from a JSON file.
         :param file_path: Path to a JSON file with a list of blacklist entries.
         :return: List of :class:`TenantBlacklistEntry` instances.
+
+        Example:
+        ----
+            >>> path = "data/tenants_blacklist.json"
+            >>> TenantBlacklistEntry.from_json_file(path)[0].tenant
+            'Jan Nowak'
         """
         data = None
         with open(file_path, "r", encoding="utf-8") as file:
@@ -121,6 +139,12 @@ class Transfer(BaseModel):
         """Load transfers from a JSON file and return a list of Transfer instances.
         :param file_path: Path to a JSON file with a list of transfers.
         :raises AssertionError: If the top-level JSON value is not a list.
+
+        Example:
+        ----
+            >>> transfers = Transfer.from_json_file("data/transfers.json")
+            >>> transfers[0].tenant, transfers[0].amount_pln
+            ('tenant-1', 2500.0)
         """
         data = None
         with open(file_path, "r", encoding="utf-8") as file:
@@ -146,6 +170,12 @@ class Bill(BaseModel):
         """Load bills from a JSON file and return a list of Bill instances.
         :param file_path: Path to a JSON file with a list of bills.
         :raises AssertionError: If the top-level JSON value is not a list.
+
+        Example:
+        ----
+            >>> bills = Bill.from_json_file("data/bills.json")
+            >>> bills[0].type, bills[0].amount_pln
+            ('rent', 760.0)
         """
         data = None
         with open(file_path, "r", encoding="utf-8") as file:
@@ -201,6 +231,12 @@ class ApartmentEvent(BaseModel):
         """Load apartment events from a JSON file.
         :param file_path: Path to a JSON file with a list of apartment events.
         :return: List of :class:`ApartmentEvent` instances.
+
+        Example:
+        ----
+            >>> events = ApartmentEvent.from_json_file("data/apartment_events.json")
+            >>> len(events)
+            3
         """
         data = None
         with open(file_path, "r", encoding="utf-8") as file:
