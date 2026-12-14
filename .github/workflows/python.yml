@@ -39,14 +39,14 @@ jobs:
       uses: actions/upload-pages-artifact@v3
       with:
         path: './docs-output'
+    - name: Generate Docs
+      run: uv run pdoc src/ -o ./docs-output 
 
-  deploy:
-    name: Deploy to GitHub Pages
-    needs: test
-    runs-on: ubuntu-22.04
+    - name: Upload Artifact
+      uses: actions/upload-pages-artifact@v3
+      with:
+        path: './docs-output'
 
-    steps:
     - name: Deploy to GitHub Pages
-      id: deployment
       uses: actions/deploy-pages@v4
 
