@@ -46,7 +46,10 @@ class Apartment(BaseModel):
 
     @staticmethod
     def from_json_file(file_path: str) -> Dict[str, "Apartment"]:
-        """Load apartments from a JSON file and return a dictionary of Apartment instances."""
+        """Load apartments from a JSON file and return a dictionary of Apartment instances.
+        :param file_path: Path to a JSON file with an object keyed by apartment key.
+        :raises AssertionError: If the top-level JSON value is not an object.
+        """
         data = None
         with open(file_path, "r", encoding="utf-8") as file:
             data = json.load(file)
@@ -69,7 +72,10 @@ class Tenant(BaseModel):
 
     @staticmethod
     def from_json_file(file_path: str) -> Dict[str, "Tenant"]:
-        """Load tenants from a JSON file and return a dictionary of Tenant instances."""
+        """Load tenants from a JSON file and return a dictionary of Tenant instances.
+        :param file_path: Path to a JSON file with an object keyed by tenant key.
+        :raises AssertionError: If the top-level JSON value is not an object.
+        """
         data = None
         with open(file_path, "r", encoding="utf-8") as file:
             data = json.load(file)
@@ -87,7 +93,10 @@ class TenantBlacklistEntry(BaseModel):
 
     @staticmethod
     def from_json_file(file_path: str) -> List["TenantBlacklistEntry"]:
-        """Load tenant blacklist entries from a JSON file."""
+        """Load tenant blacklist entries from a JSON file.
+        :param file_path: Path to a JSON file with a list of blacklist entries.
+        :return: List of :class:`TenantBlacklistEntry` instances.
+        """
         data = None
         with open(file_path, "r", encoding="utf-8") as file:
             data = json.load(file)
@@ -109,7 +118,10 @@ class Transfer(BaseModel):
 
     @staticmethod
     def from_json_file(file_path: str) -> List["Transfer"]:
-        """Load transfers from a JSON file and return a list of Transfer instances."""
+        """Load transfers from a JSON file and return a list of Transfer instances.
+        :param file_path: Path to a JSON file with a list of transfers.
+        :raises AssertionError: If the top-level JSON value is not a list.
+        """
         data = None
         with open(file_path, "r", encoding="utf-8") as file:
             data = json.load(file)
@@ -131,7 +143,10 @@ class Bill(BaseModel):
 
     @staticmethod
     def from_json_file(file_path: str) -> List["Bill"]:
-        """Load bills from a JSON file and return a list of Bill instances."""
+        """Load bills from a JSON file and return a list of Bill instances.
+        :param file_path: Path to a JSON file with a list of bills.
+        :raises AssertionError: If the top-level JSON value is not a list.
+        """
         data = None
         with open(file_path, "r", encoding="utf-8") as file:
             data = json.load(file)
@@ -183,7 +198,10 @@ class ApartmentEvent(BaseModel):
 
     @staticmethod
     def from_json_file(file_path: str) -> List["ApartmentEvent"]:
-        """Load apartment events from a JSON file."""
+        """Load apartment events from a JSON file.
+        :param file_path: Path to a JSON file with a list of apartment events.
+        :return: List of :class:`ApartmentEvent` instances.
+        """
         data = None
         with open(file_path, "r", encoding="utf-8") as file:
             data = json.load(file)
